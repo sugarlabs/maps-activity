@@ -123,7 +123,7 @@ def _load_line(el, m):
 
 
 def _load_media_into_hash(el, m):
-    if el.getAttributeNode(Constants.recd_datastore_id is None):
+    if el.getAttributeNode(Constants.recd_datastore_id) is None:
         return
 
     datastore_node = el.getAttributeNode(Constants.recd_datastore_id)
@@ -227,12 +227,12 @@ def save_media_hash(m):
         root.appendChild(media_el)
         _add_recd_xml_attrs(media_el, recd)
 
-    for k, i_marker in m.infoMarkers.iteritems():
+    for k, i_marker in m.infoMarkers.items():
         media_el = album.createElement(Constants.recd_info_marker)
         root.appendChild(media_el)
         _add_info_xml_attrs(media_el, i_marker.split(";~"))
 
-    for k, i_marker in m.lineData.iteritems():
+    for k, i_marker in m.lineData.items():
         media_el = album.createElement(Constants.recd_line)
         root.appendChild(media_el)
         _add_line_xml_attrs(media_el, i_marker.split(";~"))

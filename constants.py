@@ -130,7 +130,7 @@ class Constants:
             'map-icon-croseN.svg')
         self.south_img_clr, self.south_img_bw = self.load_svg_img(
             'map-icon-croseS.svg')
-        self.east_omg_clr, self.east_img_bw = self.load_svg_img(
+        self.east_img_clr, self.east_img_bw = self.load_svg_img(
             'map-icon-croseE.svg')
         self.west_img_clr, self.west_img_bw = self.load_svg_img(
             'map-icon-croseW.svg')

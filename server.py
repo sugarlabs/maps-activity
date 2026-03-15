@@ -17,11 +17,11 @@
 # along with this program; if not, write to the Free Software
 # Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
 
-import urlparse
+import urllib.parse as urlparse
 import urllib
 import posixpath
-import SimpleHTTPServer
-import BaseHTTPServer
+import http.server as SimpleHTTPServer
+import http.server as BaseHTTPServer
 
 
 class Server(BaseHTTPServer.HTTPServer):
@@ -49,9 +49,9 @@ class RegHandler(SimpleHTTPServer.SimpleHTTPRequestHandler):
         urlp = urlparse.urlparse(self.path)
 
         urls = urlp[2]
-        urls = posixpath.normpath(urllib.unquote(urls))
+        urls = posixpath.normpath(urlparse.unquote(urls))
         url_path = urls.split('/')
-        url_path = filter(None, url_path)
+        url_path = list(filter(None, url_path))
 
         params = urlp[4]
         parama = []
@@ -66,4 +66,7 @@ class RegHandler(SimpleHTTPServer.SimpleHTTPRequestHandler):
             self.send_header(result.headers[i][0], result.headers[i][1])
 
         self.end_headers()
-        self.wfile.write(result.txt)
+        if isinstance(result.txt, str):
+            self.wfile.write(result.txt.encode('utf-8'))
+        else:
+            self.wfile.write(result.txt)
