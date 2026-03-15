@@ -23,7 +23,8 @@ from instance import Instance
 
 import os
 import time
-import urllib
+import urllib.parse
+import urllib.request
 import json
 
 from gi.repository import GLib
@@ -132,7 +133,7 @@ class ServerLogic:
                     latitudes,
                     longitudes,
                     zooms,
-                    urllib.unquote(notes),
+                    urllib.parse.unquote(notes),
                     True)
 
             elif (file_name == "addInfoMarker.js"):

@@ -61,9 +61,12 @@ from button import SavedButton
 from savedmap import SavedMap
 
 # sharing
-import telepathy
+try:
+    import telepathy
+except ImportError:
+    telepathy = None
+import dbus.service
 from dbus.service import method, signal
-from dbus.gobject_service import ExportedGObject
 from sugar3.presence import presenceservice
 from sugar3.presence.tubeconn import TubeConnection
 
@@ -1694,9 +1697,9 @@ class Map(activity.Activity):
             self.conn.service_name, self.conn.object_path, handle)
 
 
-class TextSync(ExportedGObject):
+class TextSync(dbus.service.Object):
     def __init__(self, tube, is_initiator, text_received_cb, alert, get_buddy):
-        super(TextSync, self).__init__(tube, PATH)
+        dbus.service.Object.__init__(self, tube, PATH)
         self.tube = tube
         self.is_initiator = is_initiator
         self.text_received_cb = text_received_cb

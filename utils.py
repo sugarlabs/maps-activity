@@ -53,15 +53,15 @@ def get_pixbuf_from_string(str):
 
 def load_svg(data, stroke, fill):
     if stroke is None or fill is None:
-        return Rsvg.Handle.new_from_data(data)
+        return Rsvg.Handle.new_from_data(data.encode('utf-8'))
 
     entity = '<!ENTITY fill_color "%s">' % fill
-    data = re.sub('<!ENTITY fill_color .*>', entity, data)
+    data = re.sub(r'<!ENTITY fill_color .*?>', entity, data)
 
     entity = '<!ENTITY stroke_color "%s">' % stroke
-    data = re.sub('<!ENTITY stroke_color .*>', entity, data)
+    data = re.sub(r'<!ENTITY stroke_color .*?>', entity, data)
 
-    return Rsvg.Handle.new_from_data(data)
+    return Rsvg.Handle.new_from_data(data.encode('utf-8'))
 
 
 def get_unique_filepath(path, i):
@@ -79,7 +79,7 @@ def get_unique_filepath(path, i):
 
 def md5_file(filepath):
     md = md5()
-    f = file(filepath, 'rb')
+    f = open(filepath, 'rb')
     md.update(f.read())
 
     digest = md.hexdigest()

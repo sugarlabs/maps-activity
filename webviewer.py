@@ -25,7 +25,7 @@ import logging
 import gi
 from gi.repository import Gtk, Gdk
 from gi.repository import GObject
-gi.require_version('WebKit2', '4.0')
+gi.require_version('WebKit2', '4.1')
 from gi.repository import WebKit2
 
 
